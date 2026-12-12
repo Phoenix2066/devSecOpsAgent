@@ -4,14 +4,15 @@ import { PipelineCanvas } from "@/components/LandingCanvas";
 import { LiveCode } from "@/components/LiveCode";
 import { MarqueeBadges } from "@/components/MarqueeBadges";
 import { ArrowUpRight, GitBranch, Zap, Layers, Workflow } from "lucide-react";
+import { NexopsLogo } from "@/components/NexopsLogo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Eitri — Self-Healing Pipelines" },
-      { name: "description", content: "A live pipeline canvas for shipping fast — built on TanStack Start, edge workers, and Supabase." },
-      { property: "og:title", content: "Eitri — Self-Healing Pipelines" },
-      { property: "og:description", content: "Plan, canvas and scope your pipelines. Live deploys to the edge." },
+      { title: "NEXOPS — Autonomous DevSecOps Platform" },
+      { name: "description", content: "Next-Generation Operations Intelligence. Detect. Diagnose. Repair. Verify." },
+      { property: "og:title", content: "NEXOPS — Autonomous DevSecOps Platform" },
+      { property: "og:description", content: "Next-Generation Operations Intelligence. Detect. Diagnose. Repair. Verify." },
     ],
   }),
   component: Index,
@@ -22,9 +23,9 @@ function Nav() {
     <header className="fixed top-0 inset-x-0 z-50">
       <div className="mx-auto max-w-6xl px-6 mt-4">
         <div className="glass rounded-full flex items-center justify-between px-5 py-2.5">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-gradient-to-br from-primary to-accent glow-primary" />
-            <span className="font-display font-semibold tracking-tight">Eitri</span>
+          <div className="flex items-center gap-2.5">
+            <NexopsLogo size={26} />
+            <span className="font-display font-semibold tracking-tight">NEXOPS</span>
           </div>
           <nav className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
             <a href="#pipeline" className="hover:text-foreground transition">Pipeline</a>
@@ -68,7 +69,7 @@ function Hero() {
           transition={{ delay: 0.25, duration: 0.6 }}
           className="mt-6 max-w-xl text-lg text-muted-foreground"
         >
-          Eitri turns your project plan into a living pipeline. Drag nodes, watch builds run, and deploy to the edge — all from a single canvas.
+          NEXOPS turns your project plan into a living pipeline. Detect, diagnose, repair, and verify — all from a single autonomous DevSecOps canvas.
         </motion.p>
         <motion.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }}
@@ -163,7 +164,7 @@ function Footer() {
   return (
     <footer className="px-6 py-10 border-t border-border/60">
       <div className="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
-        <span>© 2026 eitri.dev — plan-canvas-scope</span>
+        <span>© 2026 NEXOPS — Next-Generation Operations Intelligence</span>
         <span>made on the edge · workers @ 41ms p95</span>
       </div>
     </footer>

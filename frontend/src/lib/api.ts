@@ -81,3 +81,69 @@ export async function promotePipeline(id: string): Promise<{ status: string }> {
 export async function getHealth(): Promise<{ status: string }> {
   return apiFetch<{ status: string }>("/health")
 }
+
+// --- NEXOPS 4.0 Intelligence ---
+
+export interface ConfidenceEvaluation {
+  pipeline_id: string
+  project_id: string
+  confidence_score: number
+  threshold_score: number
+  requires_approval: boolean
+  approval_status: string
+  rationale: string
+}
+
+export async function evaluateRepairConfidence(payload: {
+  pipeline_id: string
+  project_id: string
+  historical_score: number
+  test_score: number
+  impact_score: number
+  security_score: number
+  threshold?: number
+}): Promise<ConfidenceEvaluation> {
+  return apiFetch<ConfidenceEvaluation>("/api/v4/confidence/evaluate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })
+}
+
+export interface BlastRadiusResult {
+  commit_sha: string
+  affected_services: string[]
+  risk_level: string
+  safeguards: string[]
+}
+
+export async function analyzeBlastRadius(payload: {
+  project_id: string
+  commit_sha: string
+  changed_files: string[]
+  service_deps: Record<string, string[]>
+}): Promise<BlastRadiusResult> {
+  return apiFetch<BlastRadiusResult>("/api/v4/blast-radius/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })
+}
+
+export interface ErrorBudgetResult {
+  target_percentage: number
+  current_percentage: number
+  error_budget_remaining_pct: number
+  release_warning: boolean
+}
+
+export async function evaluateErrorBudget(payload: {
+  target_percentage: number
+  current_percentage: number
+}): Promise<ErrorBudgetResult> {
+  return apiFetch<ErrorBudgetResult>("/api/v4/slos/evaluate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })
+}

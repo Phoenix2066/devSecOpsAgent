@@ -15,8 +15,8 @@ import (
 
 // Handler holds dependencies for the webhook handler
 type Handler struct {
-	DB    DBClient      // interface
-	Redis RedisClient   // interface
+	DB    DBClient    // interface
+	Redis RedisClient // interface
 	Log   *slog.Logger
 }
 
@@ -53,7 +53,8 @@ func NewHandler(db DBClient, redis RedisClient, log *slog.Logger) *Handler {
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 
-	// 1. Read full request body
+	// GitHub webhook payloads are small; cap reads before parsing untrusted input.
+	r.Body = http.MaxBytesReader(w, r.Body, 5<<20)
 	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		h.Log.Error("failed to read request body", "error", err)
@@ -88,6 +89,10 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	repo := partial.Repository.FullName
+	if repo == "" {
+		writeError(w, http.StatusBadRequest, "missing repository.full_name")
+		return
+	}
 
 	// 5. Get project from DB
 	project, err := h.DB.GetProjectByRepo(ctx, repo)

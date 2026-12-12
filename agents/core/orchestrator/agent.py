@@ -179,7 +179,7 @@ class OrchestratorAgent(BaseAgent):
             # github_tool functions used as requested.
             commit_sha = await github_tool.commit_files(
                 base["github_token"], base["repo"], base["branch"], 
-                f"Eitri: Autonomous Repair (Iteration {iteration})", 
+                f"NEXOPS: Autonomous Repair (Iteration {iteration})", 
                 patches
             )
             
@@ -396,4 +396,4 @@ class OrchestratorAgent(BaseAgent):
 ### Changes Made
 {summaries}
 
-This fix was automatically generated and verified by the Eitri Self-Healing Platform."""
+This fix was automatically generated and verified by the NEXOPS Autonomous DevSecOps Platform."""

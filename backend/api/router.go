@@ -6,8 +6,11 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"os"
+	"strings"
 	"time"
 
+	"eitri/backend/services/intelligence"
 	"eitri/backend/services/pipeline"
 	"eitri/backend/services/webhook"
 	"eitri/backend/services/websocket"
@@ -30,9 +33,20 @@ type ProjectDB interface {
 
 func corsMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Access-Control-Allow-Origin", "*")
+		origin := r.Header.Get("Origin")
+		allowed := os.Getenv("ALLOWED_ORIGINS")
+		if allowed == "" {
+			allowed = "http://localhost:3000"
+		}
+		for _, candidate := range strings.Split(allowed, ",") {
+			if strings.TrimSpace(candidate) == origin && origin != "" {
+				w.Header().Set("Access-Control-Allow-Origin", origin)
+				w.Header().Set("Vary", "Origin")
+				break
+			}
+		}
 		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, DELETE, PATCH, OPTIONS")
-		w.Header().Set("Access-Control-Allow-Headers", "*")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Hub-Signature-256, X-GitHub-Event, X-GitHub-Delivery")
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(http.StatusOK)
 			return
@@ -69,6 +83,9 @@ func NewRouter(deps Dependencies) http.Handler {
 	// Webhook
 	mux.Handle("POST /webhook/github", deps.WebhookHandler)
 
+	// NEXOPS 4.0 Intelligence endpoints
+	intelligence.RegisterRoutes(mux)
+
 	// Pipeline endpoints
 	mux.HandleFunc("GET /pipeline/{id}", deps.PipelineManager.GetPipelineHTTP)
 	mux.HandleFunc("GET /pipeline/{id}/state", func(w http.ResponseWriter, r *http.Request) {
@@ -88,8 +105,7 @@ func NewRouter(deps Dependencies) http.Handler {
 	// Projects
 	mux.HandleFunc("POST /project/", func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(r.Body)
-		deps.Log.Info("raw request body", "body", string(body))
-		
+
 		var req struct {
 			UserID        string `json:"user_id"`
 			Repo          string `json:"github_repo"`
@@ -98,6 +114,10 @@ func NewRouter(deps Dependencies) http.Handler {
 		}
 		if err := json.Unmarshal(body, &req); err != nil {
 			http.Error(w, "invalid request body", http.StatusBadRequest)
+			return
+		}
+		if req.UserID == "" || req.Repo == "" || req.WebhookSecret == "" {
+			http.Error(w, "user_id, github_repo and webhook_secret are required", http.StatusBadRequest)
 			return
 		}
 		id, err := deps.ProjectDB.CreateProject(r.Context(), req.UserID, req.Repo, req.WebhookSecret, req.GithubToken)

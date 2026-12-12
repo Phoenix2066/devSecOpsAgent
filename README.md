@@ -1,10 +1,18 @@
-# Eitri: Self-Healing DevSecOps Multi-Agent Platform
+# NEXOPS: Autonomous DevSecOps Platform
 
-Eitri is a production-grade autonomous CI/CD recovery platform. When a deployment or build fails (e.g., due to a dependency mismatch, broken CI configuration, or runtime import failure), Eitri dynamically spawns an intelligent swarm of AI agents to investigate, formulate a repair plan, validate the fix in a persistent shadow environment, and automatically promote the verified fix via Pull Request.
+NEXOPS (Next-Generation Operations Intelligence) is a production-grade autonomous CI/CD recovery platform. When a deployment or build fails (e.g., due to a dependency mismatch, broken CI configuration, or runtime import failure), NEXOPS dynamically spawns an intelligent swarm of AI agents to investigate, formulate a repair plan, validate the fix in a persistent shadow environment, and automatically promote the verified fix via Pull Request.
+
+*Detect. Diagnose. Repair. Verify.*
 
 ## 🚀 Features
 
 - **Autonomous Repair Pipeline**: Full lifecycle recovery from webhook trigger to verified PR.
+- **NEXOPS 4.0 Engineering Intelligence**:
+  - **Autonomous Repair Confidence Engine** (`POST /api/v4/confidence/evaluate`): Weighted confidence scoring with configurable thresholds and human-approval boundaries.
+  - **Deployment Blast-Radius Analyzer** (`POST /api/v4/blast-radius/analyze`): Service dependency traversal and deployment safeguard recommendations.
+  - **SLO & Error Budget Manager** (`POST /api/v4/slos/evaluate`): Error budget consumption tracking and release-risk warnings.
+  - **Global Command Palette**: `Ctrl+K` / `Cmd+K` quick navigation and workspace actions.
+  - **NEXOPS 4.0 Schema** (`migrations/002_nexops_4_0.sql`): Persistent tables for confidence assessments, service catalog, blast-radius analyses, pipeline time machine snapshots, policy-as-code rules, SLOs, infrastructure drift, engineering memory, repository permissions, and notifications.
 - **Multi-Agent Swarm**: 
   - **Orchestrator**: Central state machine managing the hierarchical execution tree.
   - **Coordinator**: Findings aggregator and repair strategist.
@@ -120,10 +128,10 @@ python scripts/create_test_repo_commit.py --token YOUR_PAT --repo owner/repo
 ```
 
 ### 📺 Watch it Live
-Once triggered, watch the **Eitri Dashboard** at `http://localhost:3000`. You will see:
+Once triggered, watch the **NEXOPS Dashboard** at `http://localhost:3000`. You will see:
 - A dynamic **ReactFlow Graph** mapping out the hierarchy of spawned agents (e.g., Orchestrator -> Log Analyzer & Dependency Inspector) connected via glowing, animated flow lines.
 - **Live Logs** streaming the thoughts, decisions, and actions of the Python Agent Swarm in real-time.
 - Automatic updates as the swarm investigates the log, queries memory, creates a shadow environment, iterates on the fix, and opens a Pull Request.
 
 ---
-*Eitri is built for the DevSecOps of the future — where pipelines don't just fail; they heal.*
+*NEXOPS — Next-Generation Operations Intelligence. Detect. Diagnose. Repair. Verify.*
